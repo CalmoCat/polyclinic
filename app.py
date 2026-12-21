@@ -27,7 +27,7 @@ app = Flask(__name__, static_folder=STATIC_DIR, static_url_path="/static")
 app.config.update(
     SECRET_KEY=os.environ.get("SECRET_KEY") or secrets.token_hex(32),
     DATABASE=os.environ.get("CLINIC_DB_PATH", DEFAULT_DB_PATH),
-    ADMIN_PASSWORD=os.environ.get("ADMIN_PASSWORD", ""),
+    ADMIN_PASSWORD=os.environ.get("ADMIN_PASSWORD", "admin"),
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
     SESSION_COOKIE_SECURE=os.environ.get("SESSION_COOKIE_SECURE", "0").lower() in {"1", "true", "yes"},

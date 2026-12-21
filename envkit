@@ -1,0 +1,16 @@
+#!/usr/bin/env sh
+# Self-contained local launcher: creates venv, installs dependencies and loads .env.
+set -eu
+cd "$(dirname "$0")"
+if [ ! -d .venv ]; then
+  python3 -m venv .venv
+fi
+.venv/bin/python -m pip install -q -r requirements.txt
+if [ ! -f .env ]; then
+  cp .env.example .env
+  printf '%s\n' 'Создан .env из .env.example. Локальный вход: admin/admin.'
+fi
+set -a
+. ./.env
+set +a
+exec .venv/bin/python app.py
